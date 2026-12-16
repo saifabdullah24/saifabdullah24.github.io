@@ -33,6 +33,8 @@
       --ink-2:   #5C5952;
       --ink-3:   #8E8A82;
       --rule:    rgba(19, 19, 19, 0.15);
+      --rule-soft: rgba(19, 19, 19, 0.08);
+      --tint:    color-mix(in srgb, var(--blue) 16%, transparent);
       --blue:    #2346C8;   /* Kugelschreiber-Blau, wie die Unterschrift */
 
       --pad:   clamp(16px, 3.4vw, 48px);
@@ -73,6 +75,17 @@
 
     a { color: inherit; }
     img { display: block; max-width: 100%; }
+
+    /* Icons: überall dieselbe Strichstärke */
+    .ico { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .ico path { vector-effect: non-scaling-stroke; }
+
+    /* Markierung wie mit Leuchtstift */
+    mark {
+      color: var(--ink);
+      background: linear-gradient(var(--tint), var(--tint)) left 88% / 100% 0.42em no-repeat;
+      padding: 0 0.06em;
+    }
 
     :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
 
@@ -205,6 +218,7 @@
       line-height: 1.4;
       color: var(--ink-2);
     }
+    .hero-foot p { max-width: 40ch; }
 
     .btn {
       display: inline-flex;
@@ -270,8 +284,6 @@
     }
 
     /* ---------- Über mich ---------- */
-    .about-cols { display: grid; grid-template-columns: minmax(0, 1fr); }
-
     .prose p {
       font-size: clamp(17px, 1.3vw, 19px);
       line-height: 1.7;
@@ -293,22 +305,29 @@
     }
     .prose .lead + p { margin-top: 0; }
 
-    .prose-cols {
-      columns: 2 300px;
-      column-gap: clamp(28px, 4vw, 64px);
+    .about-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
+      gap: 10px var(--gap);
+      padding: clamp(24px, 3vw, 36px) 0;
+      border-top: 1px solid var(--rule);
     }
-    .prose-cols p { break-inside: avoid; max-width: none; }
-
-    .signature {
-      margin-top: clamp(48px, 6vw, 80px);
+    .about-row:last-child { border-bottom: 1px solid var(--rule); }
+    .about-row h3 {
+      font-size: clamp(18px, 1.5vw, 21px);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
       display: flex;
-      align-items: end;
-      gap: 1.4rem;
+      gap: 0.6em;
+      align-items: baseline;
     }
-    .signature img { height: clamp(56px, 6vw, 78px); width: auto; mix-blend-mode: multiply; }
-    .signature .label { padding-bottom: 8px; }
+    .about-row h3::before { content: ""; flex: none; width: 9px; height: 1px; background: var(--blue); translate: 0 -0.3em; }
+    .prose .about-row p { margin-top: 0; max-width: 60ch; }
+    @media (max-width: 760px) { .about-row { grid-template-columns: 1fr; } }
 
     /* ---------- Praktikum ---------- */
+    #praktikum { background: var(--paper-2); }
     .intern-head {
       display: flex;
       justify-content: space-between;
@@ -328,7 +347,29 @@
     .tasks {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(40px, 4.5vw, 64px) var(--gap);
+      gap: var(--gap);
+    }
+    .task-group {
+      background: var(--paper);
+      border: 1px solid var(--rule-soft);
+      padding: clamp(20px, 2.4vw, 32px);
+      transition: border-color 0.3s ease, translate 0.5s var(--ease), box-shadow 0.5s var(--ease);
+    }
+    .task-group:hover {
+      border-color: var(--blue);
+      translate: 0 -4px;
+      box-shadow: 0 14px 30px -18px rgba(35, 70, 200, 0.35);
+    }
+    .task-group li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .task-note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-left: 2px solid var(--blue);
+      background: var(--tint);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.5;
     }
     @media (max-width: 760px) { .tasks { grid-template-columns: 1fr; } }
 
@@ -512,6 +553,10 @@
     .copy:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 
     .phone { margin-top: clamp(18px, 2vw, 28px); }
+
+    .signature { margin-top: clamp(56px, 7vw, 96px); }
+    .signature .label { display: block; margin-bottom: 10px; }
+    .signature img { height: clamp(64px, 7vw, 92px); width: auto; filter: brightness(0) invert(0.94); }
     .phone .big-link { font-size: clamp(22px, 2.6vw, 40px); color: rgba(242, 240, 234, 0.72); }
     .phone .big-link:hover { color: var(--paper); }
 
@@ -526,7 +571,7 @@
       font-size: 13px;
       color: rgba(242, 240, 234, 0.5);
     }
-    footer a { text-decoration: none; }
+    footer a { text-decoration: none; display: inline-flex; align-items: center; gap: 0.4em; }
     footer a:hover { color: var(--paper); }
 
     @media (prefers-reduced-motion: reduce) {
@@ -583,7 +628,7 @@
           </div>
           <div>
             <dt class="label" data-de="Aktuell" data-en="Currently"></dt>
-            <dd data-de="KV-Praktikum bei Alferano, Zürich" data-en="Commercial internship at Alferano, Zurich"></dd>
+            <dd data-de="KV-Praktikum bei Alferano, Zürich" data-en="KV Internship at Alferano, Zurich"></dd>
           </div>
           <div>
             <dt class="label" data-de="Sprachen" data-en="Languages"></dt>
@@ -593,9 +638,9 @@
       </div>
 
       <div class="hero-foot">
-        <p data-de="Mir gefällt die Mischung aus Kundenkontakt und Organisation. Darum will ich eine kaufmännische Lehre machen."
-           data-en="I enjoy the mix of customer contact and organisation. That is why I want to do a commercial apprenticeship."></p>
-        <a class="btn" href="#kontakt"><span data-de="Kontakt aufnehmen" data-en="Get in touch"></span><span class="arrow" aria-hidden="true">→</span></a>
+        <p data-de="Ich bin Saif, 18, aus Zürich. Ich mag es, wenn jede Zahl stimmt und jeder Kunde weiss, woran er ist. <mark>Genau das ist für mich KV.</mark>"
+           data-en="I'm Saif, 18, from Zurich. I like it when every number is right and every customer knows where they stand. <mark>To me, that is what KV is all about.</mark>"></p>
+        <a class="btn" href="#kontakt"><span data-de="Kontakt aufnehmen" data-en="Get in touch"></span><span class="arrow"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5"/></svg></span></a>
       </div>
     </section>
 
@@ -607,10 +652,6 @@
       </div>
       <div class="sec-body">
         <div class="prose" id="text-ueber"></div>
-        <div class="signature">
-          <img src="unterschrift.png" alt="Unterschrift Saif Abdullah" width="263" height="200">
-          <span class="label">Saif Abdullah</span>
-        </div>
       </div>
     </section>
 
@@ -641,7 +682,7 @@
         <span class="label" data-de="Werdegang" data-en="Path"></span>
       </div>
       <div class="sec-body">
-        <h2 class="sec-title reveal" data-de="Vom Schulzimmer in den Betrieb." data-en="From the classroom into a company."></h2>
+        <h2 class="sec-title reveal" data-de="Vom Schulzimmer in den Betrieb." data-en="From the classroom into a work environment."></h2>
         <ol class="weg" id="list-weg"></ol>
       </div>
     </section>
@@ -696,12 +737,16 @@
           <div class="phone reveal">
             <a class="big-link" href="tel:+41782683822">+41 78 268 38 22</a>
           </div>
+          <div class="signature">
+            <span class="label" data-de="Freundliche Grüsse" data-en="Kind regards"></span>
+            <img src="unterschrift.png" alt="Unterschrift Saif Abdullah" width="256" height="200">
+          </div>
         </div>
       </div>
 
       <footer>
         <span>© 2026 Saif Abdullah</span>
-        <a href="#home" data-de="Nach oben ↑" data-en="Back to top ↑"></a>
+        <a href="#home"><span data-de="Nach oben" data-en="Back to top"></span><svg class="ico" style="rotate:-90deg" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5"/></svg></a>
       </footer>
     </section>
   </main>
@@ -717,75 +762,114 @@
 
 const TEXTE = {
 
-  /* ---------- ÜBER MICH ---------- */
+  /* ---------- ÜBER MICH ----------
+     { lead: "..." } = grosser Satz oben
+     { t: "Titel", p: "Text" } = Abschnitt mit Titel links             */
   ueber: {
     de: [
-      { lead: "Seit August 2026 mache ich ein KV-Praktikum bei Alferano am Paradeplatz in Zürich. Ich erfasse Kundenaufträge in SAP, erstelle die Lieferliste und telefoniere mit Kunden." },
+      { lead: "Angefangen habe ich in der IT. Dort habe ich gemerkt, wo ich wirklich hingehöre: <mark>ins KV.</mark>" },
 
-      "Nach dem Berufsvorbereitungsjahr und der Fachmittelschule habe ich gemerkt, dass ich lieber praktisch in einem Betrieb arbeite. Seit März 2026 besuche ich deshalb das Brückenangebot JOB PLUS.",
+      { t: "Wie ich zum KV kam",
+        p: "Bei dPlan habe ich IT-Geräte erfasst, inventarisiert und Rollouts beim Kunden vorbereitet. Die Technik war spannend. Gefallen hat mir aber vor allem die Arbeit drumherum: Listen sauber führen, den Überblick behalten und mit den Kunden reden. Darum habe ich mich fürs KV entschieden. Seit August 2026 mache ich ein KV-Praktikum, und jeder Tag dort zeigt mir, dass die Entscheidung richtig war." },
 
-      "Erste Erfahrungen mit Kundenkontakt und Organisation habe ich im Praktikum bei dPlan gesammelt. Bei Alferano hat sich das bestätigt. Mir gefällt die Mischung aus Kundenkontakt und Organisation.",
+      { t: "Auf mich ist Verlass",
+        p: "Das gilt im Büro und zu Hause. Ich unterstütze meine Mutter im Alltag, erledige die Einkäufe und schaue zu meiner Schwester, die noch zur Schule geht. Meine Eltern sagen, ich sei zuvorkommend und hilfsbereit. Ich selbst würde sagen: fleissig, aktiv und verantwortungsbewusst." },
 
-      "In meiner Freizeit gehe ich ins Fitnessstudio, spiele Fussball, koche und programmiere. Diese Website habe ich selbst gebaut."
+      { t: "Wie ich lerne",
+        p: "Am besten, indem ich es mache. Ist mir etwas neu, frage ich nach, bis ich es verstanden habe. Danach schreibe ich mir den Ablauf auf. So sitzt er beim nächsten Mal, und niemand muss mir etwas zweimal erklären." },
+
+      { t: "Ausserhalb vom Büro",
+        p: "Ich gehe regelmässig ins Gym. Dort habe ich gelernt dranzubleiben, auch wenn man Resultate nicht sofort sieht. Ich backe gern, am liebsten süsse Rezepte, die trotzdem gesund sind, zum Beispiel Protein-Brownies. Dabei wiege ich jede Zutat ab, so wie im Büro jede Zahl stimmen muss. Mit Supplements kenne ich mich gut aus. Und die IT ist mein Hobby geblieben: Ich verfolge neue Laptops, Bildschirme, Grafikkarten und Prozessoren und vergleiche, welches Gerät wofür am meisten bringt." }
     ],
 
     en: [
-      { lead: "Since August 2026 I have been doing a commercial internship at Alferano on Paradeplatz in Zurich. I enter customer orders in SAP, put together the delivery list and talk to customers on the phone." },
+      { lead: "I started out in IT. That is where I realised where I really belong: <mark>in KV.</mark>" },
 
-      "After the pre-apprenticeship year and the FMS school I noticed that I would rather work hands-on in a company. Since March 2026 I have therefore been attending the JOB PLUS bridge-year programme.",
+      { t: "How I found KV",
+        p: "At dPlan I registered and inventoried IT devices and prepared rollouts at customers' sites. The technology was interesting. But what I enjoyed most was the work around it: keeping lists in order, keeping track of everything and talking to customers. That is why I chose KV. Since August 2026 I have been doing a KV Internship, and every day there shows me it was the right decision." },
 
-      "I gained my first experience with customer contact and organisation during my internship at dPlan. At Alferano this has been confirmed. I enjoy the mix of customer contact and organisation.",
+      { t: "You can count on me",
+        p: "That goes for the office and for home. I support my mother in everyday life, do the shopping and look after my sister, who is still at school. My parents describe me as courteous and helpful. I would say: hard-working, active and responsible." },
 
-      "In my free time I go to the gym, play football, cook and program. I built this website myself."
+      { t: "How I learn",
+        p: "By doing. When something is new to me, I ask until I understand it. Then I write the process down. That way it sticks for next time, and nobody has to explain anything to me twice." },
+
+      { t: "Outside the office",
+        p: "I go to the gym regularly. It taught me to keep going, even when you don't see results straight away. I like baking, preferably sweet recipes that are still healthy, like protein brownies. I weigh every ingredient, just as every number has to be right in the office. I also know a lot about supplements. And IT has stayed my hobby: I follow new laptops, monitors, graphics cards and processors and compare which device is best for which purpose." }
     ]
   },
 
   /* ---------- PRAKTIKUM ----------
      intro = Satz oben,  zeit = Zeitraum rechts
-     gruppen: t = Überschrift, punkte = Aufgaben                       */
+     gruppen: t = Überschrift, punkte = Aufgaben,
+              note = blauer Hinweis unter den Punkten (optional)      */
   praktikum: {
-    tools: ["SAP Business One", "GoCreate", "Excel", "Outlook", "Word"],
+    tools: ["SAP Business One", "GoCreate", "Microsoft 365"],
     de: {
-      intro: "KV-Praktikant bei <strong>Alferano</strong> am Paradeplatz in Zürich.",
+      intro: "KV-Praktikant bei <strong>Alferano</strong> am Paradeplatz in Zürich, einem Anbieter von Massbekleidung. Mein Alltag verbindet Büroarbeit mit direktem Kundenkontakt.",
       zeit: "August 2026 – Februar 2027",
       gruppen: [
-        { t: "Aufträge", punkte: [
-          "Kundenaufträge in SAP erfassen und pflegen",
-          "Zahlungen verbuchen"
+        { t: "Aufträge und Kundendaten", punkte: [
+          "Kundendaten in SAP Business One anlegen",
+          "Kundenaufträge erfassen und den Status aktuell halten",
+          "Kundschaft informieren, sobald ihre Ware eintrifft"
         ]},
+        { t: "Zahlungen und Rechnungen", punkte: [
+          "Zahlungen erfassen",
+          "Anzahlungsrechnungen erstellen",
+          "Rechnungen bearbeiten"
+        ], note: "Meine Daten sind die Grundlage für die Buchhaltung. Darum muss am Ende jede Zahl stimmen." },
         { t: "Lieferungen", punkte: [
-          "Wöchentliche Lieferliste in Excel",
-          "Lieferverzüge prüfen und melden"
+          "Jede Woche die Packlisten der Lieferanten zu einer Lieferliste zusammenfassen",
+          "Die Lieferliste an unsere Modeberater schicken",
+          "Lieferupdates prüfen und Verzögerungen melden, bevor Kunden nachfragen müssen"
         ]},
-        { t: "Administration", punkte: [
-          "Rechnungen, Ablage, Kostenkontrolle",
-          "Telefon und E-Mails, Deutsch und Englisch"
+        { t: "Kostenkontrolle", punkte: [
+          "Schneiderkosten mit unseren Listen vergleichen",
+          "Prüfen, ob Preise und Zuordnungen stimmen"
         ]},
-        { t: "Projekte", punkte: [
-          "Arbeitsanleitung zu den SAP-Prozessen",
-          "FAQs für eine Partner-Website"
+        { t: "Kundenkontakt", punkte: [
+          "Termine am Telefon vereinbaren",
+          "Gäste im Büro empfangen und betreuen",
+          "Persönliche Dankesbriefe an Kunden schreiben"
+        ]},
+        { t: "Dokumentation", punkte: [
+          "Anleitungen für Verkauf, Stammdaten und Auftragserfassung",
+          "FAQs für die Website eines Partnerunternehmens"
         ]}
       ]
     },
     en: {
-      intro: "Commercial intern at <strong>Alferano</strong> on Paradeplatz in Zurich.",
+      intro: "KV Intern at <strong>Alferano</strong> on Paradeplatz in Zurich, a provider of made-to-measure clothing. My day combines office work with direct customer contact.",
       zeit: "August 2026 – February 2027",
       gruppen: [
-        { t: "Orders", punkte: [
-          "Entering and maintaining customer orders in SAP",
-          "Booking payments"
+        { t: "Orders and customer data", punkte: [
+          "Creating customer records in SAP Business One",
+          "Entering customer orders and keeping their status up to date",
+          "Letting customers know as soon as their goods arrive"
         ]},
+        { t: "Payments and invoices", punkte: [
+          "Entering payments",
+          "Creating down-payment invoices",
+          "Processing invoices"
+        ], note: "My data is the basis for the accounting. That is why every number has to be right in the end." },
         { t: "Deliveries", punkte: [
-          "Weekly delivery list in Excel",
-          "Checking and reporting delivery delays"
+          "Combining the suppliers' packing lists into one delivery list every week",
+          "Sending the delivery list to our fashion consultants",
+          "Checking delivery updates and reporting delays before customers have to ask"
         ]},
-        { t: "Administration", punkte: [
-          "Invoices, filing, cost checks",
-          "Phone and emails, German and English"
+        { t: "Cost control", punkte: [
+          "Comparing tailoring costs with our lists",
+          "Checking that prices and assignments are correct"
         ]},
-        { t: "Projects", punkte: [
-          "A manual for the SAP processes",
-          "FAQs for a partner website"
+        { t: "Customer contact", punkte: [
+          "Arranging appointments by phone",
+          "Welcoming and looking after guests in the office",
+          "Writing personal thank-you letters to customers"
+        ]},
+        { t: "Documentation", punkte: [
+          "Manuals for sales, master data and order entry",
+          "FAQs for a partner's website"
         ]}
       ]
     }
@@ -798,22 +882,22 @@ const TEXTE = {
      ziel:  true  → Ziel (gestrichelter Punkt)                         */
   weg: {
     de: [
-      { w: "Bis Sommer 2024", t: "Sekundarschule Niveau A", p: "Abschluss der obligatorischen Schulzeit." },
-      { w: "2024 – 2025", t: "Berufsvorbereitungsjahr Technik und Informatik (Viventa)", p: "Hier habe ich mit HTML und CSS angefangen." },
-      { w: "August 2025 – Februar 2026", t: "Fachmittelschule, Kantonsschule Zürich Nord", p: "Ich habe gemerkt, dass mir der schulische Weg zu wenig Praxis bietet." },
-      { w: "Seit März 2026", t: "Brückenangebot JOB PLUS", p: "Ich arbeite gezielt auf eine Lehrstelle hin." },
-      { w: "Juni – Juli 2026", t: "Praktikum bei dPlan AG (IT Services)", p: "IT-Geräte erfassen, inventarisieren und beschriften. Notebooks, Monitore und Dockingstations vorbereiten und einrichten. Hardware-Rollouts beim Kunden vor Ort begleiten. Kundenkontakt." },
-      { w: "August 2026 – Februar 2027", t: "KV-Praktikum bei Alferano, Zürich", p: "Auftragsbearbeitung in SAP, Lieferungen, Administration und Kundenkontakt.", jetzt: true },
-      { w: "Sommer 2027", t: "Lehre als Kaufmann EFZ", p: "Mein Ziel. Dafür suche ich einen Lehrbetrieb.", ziel: true }
+      { w: "Bis Sommer 2024", t: "Sekundarschule Niveau A", p: "Schule abgeschlossen. Damals zog es mich noch in die Technik." },
+      { w: "2024 – 2025", t: "Berufsvorbereitungsjahr Technik und Informatik (Viventa)", p: "Hier habe ich mit HTML und CSS angefangen. Daraus ist später diese Website entstanden." },
+      { w: "August 2025 – Februar 2026", t: "Fachmittelschule, Kantonsschule Zürich Nord", p: "Viel Theorie, wenig Praxis. Ich habe gemerkt, dass ich lieber im Betrieb lerne." },
+      { w: "Seit März 2026", t: "Brückenangebot JOB PLUS", p: "Hier hole ich mir Praxis und bewerbe mich gezielt. Ich bleibe dran, bis es klappt." },
+      { w: "Juni – Juli 2026", t: "Praktikum bei dPlan AG (IT Services)", p: "Geräte erfasst, inventarisiert und für Rollouts beim Kunden vorbereitet. Dabei habe ich gemerkt: Die Administration und der Kontakt mit Kunden liegen mir mehr als die Technik. Hier habe ich mich fürs KV entschieden." },
+      { w: "August 2026 – Februar 2027", t: "KV-Praktikum bei Alferano, Zürich", p: "Aufträge, Zahlungen, Lieferungen und Kunden. Jetzt mache ich jeden Tag das, was mir bei dPlan am meisten gefallen hat.", jetzt: true },
+      { w: "Sommer 2027", t: "Lehre als Kaufmann EFZ", p: "Der nächste Schritt. Dafür suche ich einen Lehrbetrieb.", ziel: true }
     ],
     en: [
-      { w: "Until summer 2024", t: "Secondary school, level A", p: "Completed compulsory schooling." },
-      { w: "2024 – 2025", t: "Pre-apprenticeship year, technology and IT (Viventa)", p: "This is where I started with HTML and CSS." },
-      { w: "August 2025 – February 2026", t: "FMS school, Kantonsschule Zürich Nord", p: "I noticed that a school-based path offers me too little practical work." },
-      { w: "Since March 2026", t: "JOB PLUS bridge year", p: "I am working towards an apprenticeship." },
-      { w: "June – July 2026", t: "Internship at dPlan AG (IT services)", p: "Registering, inventorying and labelling IT devices. Preparing and setting up notebooks, monitors and docking stations. Accompanying hardware rollouts on site at customers. Customer contact." },
-      { w: "August 2026 – February 2027", t: "Commercial internship at Alferano, Zurich", p: "Order processing in SAP, deliveries, administration and customer contact.", jetzt: true },
-      { w: "Summer 2027", t: "Apprenticeship, Kaufmann EFZ", p: "My goal. I am looking for a company to train with.", ziel: true }
+      { w: "Until summer 2024", t: "Secondary school, level A", p: "Finished school. Back then, I was still drawn to technology." },
+      { w: "2024 – 2025", t: "Berufsvorbereitungsjahr, technology and IT (Viventa)", p: "This is where I started with HTML and CSS. Later, that turned into this website." },
+      { w: "August 2025 – February 2026", t: "FMS school, Kantonsschule Zürich Nord", p: "A lot of theory, little practice. I realised I learn better in a work environment." },
+      { w: "Since March 2026", t: "JOB PLUS bridge year", p: "Here I gain practical experience and apply in a targeted way. I keep going until it works out." },
+      { w: "June – July 2026", t: "Internship at dPlan AG (IT services)", p: "Registered and inventoried devices and prepared them for rollouts at customers' sites. That is where I noticed: administration and contact with customers suit me better than the technology. This is where I decided on KV." },
+      { w: "August 2026 – February 2027", t: "KV Internship at Alferano, Zurich", p: "Orders, payments, deliveries and customers. Now I do what I enjoyed most at dPlan, every day.", jetzt: true },
+      { w: "Summer 2027", t: "Apprenticeship, Kaufmann EFZ", p: "The next step. For that I am looking for a work environment to train in.", ziel: true }
     ]
   },
 
@@ -821,30 +905,30 @@ const TEXTE = {
   staerken: {
     de: [
       { t: "Kundenkontakt",
-        p: "Bei Alferano telefoniere ich mit Kunden und vereinbare Termine. Vorher habe ich bei dPlan Kunden am Telefon betreut und bei Dosenbach im ShopVille beraten und verkauft." },
+        p: "Ich gehe offen auf Menschen zu, höre zu und erkläre Dinge klar. Bei Alferano vereinbare ich Termine am Telefon und empfange Gäste im Büro. Schon bei dPlan habe ich Kunden am Telefon betreut." },
 
       { t: "Sorgfalt",
-        p: "Ich verbuche Zahlungen und kontrolliere Kosten. Ein Fehler in einem Auftrag landet am Ende beim Kunden. Genau arbeiten ist für mich deshalb selbstverständlich." },
+        p: "Ich erfasse Aufträge und Zahlungen und liefere damit die Grundlage für die Buchhaltung. Ich weiss: Nur wenn meine Arbeit sauber ist, stimmt am Ende alles. Darum prüfe ich lieber einmal mehr." },
 
       { t: "Selbstständigkeit",
-        p: "Wenn ich etwas erreichen will, fange ich selber an. Bei Alferano schreibe ich eine Arbeitsanleitung zu den SAP- und Büroprozessen. Auf die BMS-Aufnahmeprüfung bereite ich mich in meiner Freizeit vor, meine Bewerbungsunterlagen gestalte ich selbst und diese Website habe ich von Grund auf geschrieben." },
+        p: "Jeden Morgen schreibe ich mir eine To-do-Liste. So habe ich den Überblick über meine Arbeit und weiss, was zuerst kommt. Abläufe, die ich gelernt habe, halte ich schriftlich fest. Daraus sind im Praktikum Anleitungen für Verkauf, Stammdaten und Auftragserfassung entstanden. Meine Bewerbungsunterlagen und diese Website habe ich selbst gemacht." },
 
       { t: "Sprachen",
-        p: "Deutsch als Erstsprache, Bengalisch und Englisch als Muttersprachen, Französisch in Grundkenntnissen. Im Praktikum schreibe ich E-Mails auf Deutsch und Englisch, zum Beispiel an Lieferanten." }
+        p: "Aufgewachsen bin ich mit Bengalisch. Deutsch und Englisch spreche ich auf muttersprachlichem Niveau, mein Französisch baue ich laufend aus. Im Praktikum schreibe ich E-Mails auf Deutsch und Englisch. Kauft jemand bei Alferano ein, schreibe ich einen persönlichen Brief und bedanke mich für das Vertrauen und den Einkauf, meistens auf Deutsch, manchmal auch auf Englisch oder Französisch." }
     ],
 
     en: [
       { t: "Customer contact",
-        p: "At Alferano I call customers and book appointments. Before that I looked after customers by phone at dPlan and advised and sold at Dosenbach in ShopVille." },
+        p: "I approach people openly, listen and explain things clearly. At Alferano I arrange appointments by phone and welcome guests in the office. Already at dPlan I looked after customers by phone." },
 
       { t: "Accuracy",
-        p: "I book payments and check costs. A mistake in an order ends up with the customer. Working carefully is therefore a given for me." },
+        p: "I enter orders and payments and so provide the basis for the accounting. I know that only if my work is clean does everything add up in the end. That is why I would rather check once more." },
 
       { t: "Working independently",
-        p: "When I want to achieve something, I start on my own. At Alferano I am writing a manual for the SAP and office processes. I am preparing for the BMS entrance exam in my free time, I design my application documents myself, and I wrote this website from scratch." },
+        p: "Every morning I write myself a to-do list. That gives me an overview of my work and shows me what comes first. I write down the processes I have learned. In my internship this turned into manuals for sales, master data and order entry. I made my application documents and this website myself." },
 
       { t: "Languages",
-        p: "German as my first language, Bengali and English as mother tongues, and basic French. In my internship I write emails in German and English, for example to suppliers." }
+        p: "I grew up with Bengali. I speak German and English at native level, and I keep building up my French. In my internship I write emails in German and English. When someone buys at Alferano, I write them a personal letter to thank them for their trust and their purchase, mostly in German, sometimes in English or French." }
     ]
   },
 
@@ -855,15 +939,15 @@ const TEXTE = {
 
       "Angefangen hat es im Berufsvorbereitungsjahr, wo wir mit HTML und CSS gearbeitet haben. Danach habe ich zu Hause weitergemacht. Den Sprachumschalter oben rechts, das Layout und die Farben habe ich selbst gebaut.",
 
-      "Programmieren ist für mich ein Hobby und kein Berufsziel. Es zeigt aber, wie ich arbeite. Ich probiere aus, suche Fehler, bis etwas funktioniert, und bleibe dran, auch wenn es niemand von mir verlangt."
+      "Die IT ist mein Hobby, mein Beruf wird das KV. Die Website zeigt aber, wie ich arbeite: Ich probiere aus, suche Fehler, bis etwas funktioniert, und bleibe dran, auch wenn es niemand von mir verlangt."
     ],
 
     en: [
       "I wrote this page myself in HTML, CSS and JavaScript and published it through GitHub. There is no ready-made template behind it.",
 
-      "It started during my pre-apprenticeship year, where we worked with HTML and CSS. After that I kept going at home. I built the language switch in the top right, the layout and the colours myself.",
+      "It started during my Berufsvorbereitungsjahr, where we worked with HTML and CSS. After that I kept going at home. I built the language switch in the top right, the layout and the colours myself.",
 
-      "Programming is a hobby for me and not a career goal. But it shows how I work. I try things out, look for mistakes until something works, and stick with it even when nobody asks me to."
+      "IT is my hobby, KV will be my profession. But the website shows how I work: I try things out, look for mistakes until something works, and stick with it even when nobody asks me to."
     ]
   }
 };
@@ -874,11 +958,12 @@ const TEXTE = {
 
 let currentLang = "de";
 
-function baueText(absaetze, spalten) {
-  const lead = absaetze.filter(a => typeof a === "object" && a.lead !== undefined)
-                       .map(a => '<p class="lead">' + a.lead + "</p>").join("");
-  const rest = absaetze.filter(a => typeof a === "string").map(a => "<p>" + a + "</p>").join("");
-  return lead + (spalten ? '<div class="prose-cols">' + rest + "</div>" : rest);
+function baueText(absaetze) {
+  return absaetze.map(a =>
+    typeof a === "string" ? "<p>" + a + "</p>"
+    : a.lead !== undefined ? '<p class="lead">' + a.lead + "</p>"
+    : '<div class="about-row"><h3>' + a.t + "</h3><p>" + a.p + "</p></div>"
+  ).join("");
 }
 
 function baueStaerken(liste) {
@@ -902,7 +987,8 @@ function baueWeg(liste) {
 function baueAufgaben(gruppen) {
   return gruppen.map(g =>
     '<div class="task-group"><h3>' + g.t + "<small>" + String(g.punkte.length).padStart(2, "0") + "</small></h3><ul>"
-    + g.punkte.map(p => "<li>" + p + "</li>").join("") + "</ul></div>"
+    + g.punkte.map(p => "<li>" + p + "</li>").join("") + "</ul>"
+    + (g.note ? '<p class="task-note">' + g.note + "</p>" : "") + "</div>"
   ).join("");
 }
 
@@ -917,8 +1003,8 @@ function setLang(lang) {
     if (val !== null) el.innerHTML = val;
   });
 
-  document.getElementById("text-ueber").innerHTML     = baueText(TEXTE.ueber[lang], true);
-  document.getElementById("text-projekt").innerHTML   = baueText(TEXTE.projekt[lang], false);
+  document.getElementById("text-ueber").innerHTML     = baueText(TEXTE.ueber[lang]);
+  document.getElementById("text-projekt").innerHTML   = baueText(TEXTE.projekt[lang]);
   document.getElementById("cards-staerken").innerHTML = baueStaerken(TEXTE.staerken[lang]);
   document.getElementById("list-weg").innerHTML       = baueWeg(TEXTE.weg[lang]);
 
@@ -991,6 +1077,10 @@ window.addEventListener("DOMContentLoaded", function () {
           opacity: 1, ease: "none", stagger: 0.1,
           scrollTrigger: { trigger: lead, start: "top 82%", end: "bottom 50%", scrub: true }
         });
+        gsap.from(lead.querySelectorAll("mark"), {
+          backgroundSize: "0% 0.42em", duration: 1.2, ease: "expo.inOut",
+          scrollTrigger: { trigger: lead, start: "top 55%", once: true }
+        });
       }
 
       // Werdegang: Linie füllt sich, Punkte gehen an
@@ -1022,7 +1112,8 @@ window.addEventListener("DOMContentLoaded", function () {
       .from(".hero-kicker > *", { y: 14, autoAlpha: 0, duration: 1, stagger: 0.08 }, 0.2)
       .from(".meta-rule", { scaleX: 0, duration: 1.6, ease: "expo.inOut" }, 0.3)
       .from(".meta > div", { y: 22, autoAlpha: 0, duration: 1.1, stagger: 0.07 }, 0.75)
-      .from(".hero-foot > *", { y: 22, autoAlpha: 0, duration: 1.1, stagger: 0.1 }, 0.9);
+      .from(".hero-foot > *", { y: 22, autoAlpha: 0, duration: 1.1, stagger: 0.1 }, 0.9)
+      .from(".hero-foot mark", { backgroundSize: "0% 0.42em", duration: 1.2, ease: "expo.inOut" }, 1.6);
 
     /* Name schiebt sich beim Wegscrollen leicht nach oben */
     gsap.to(".hero-name", {
@@ -1038,7 +1129,7 @@ window.addEventListener("DOMContentLoaded", function () {
       });
     });
 
-    gsap.utils.toArray(".prose-cols p").forEach(p => {
+    gsap.utils.toArray(".about-row").forEach(p => {
       gsap.from(p, {
         y: 28, autoAlpha: 0, duration: 1.1, ease: "expo.out",
         scrollTrigger: { trigger: p, start: "top 90%", once: true }
@@ -1056,8 +1147,8 @@ window.addEventListener("DOMContentLoaded", function () {
     /* Praktikum: Aufgabengruppen und Punkte */
     gsap.utils.toArray(".task-group").forEach(g => {
       gsap.timeline({ scrollTrigger: { trigger: g, start: "top 86%", once: true } })
-        .from(g.querySelector("h3"), { y: 24, autoAlpha: 0, duration: 1, ease: "expo.out" })
-        .from(g.querySelectorAll("li"), { y: 16, autoAlpha: 0, duration: 0.9, ease: "expo.out", stagger: 0.06 }, 0.15);
+        .from(g, { y: 30, autoAlpha: 0, duration: 1, ease: "expo.out" })
+        .from(g.querySelectorAll("li, .task-note"), { y: 16, autoAlpha: 0, duration: 0.9, ease: "expo.out", stagger: 0.06 }, 0.15);
     });
 
     /* Unterschrift wird von links nach rechts "geschrieben" */
