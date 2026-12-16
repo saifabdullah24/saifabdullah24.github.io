@@ -34,7 +34,6 @@
       --ink-3:   #8E8A82;
       --rule:    rgba(19, 19, 19, 0.15);
       --rule-soft: rgba(19, 19, 19, 0.08);
-      --tint:    color-mix(in srgb, var(--blue) 16%, transparent);
       --blue:    #2346C8;   /* Kugelschreiber-Blau, wie die Unterschrift */
 
       --pad:   clamp(16px, 3.4vw, 48px);
@@ -79,13 +78,6 @@
     /* Icons: überall dieselbe Strichstärke */
     .ico { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
     .ico path { vector-effect: non-scaling-stroke; }
-
-    /* Markierung wie mit Leuchtstift */
-    mark {
-      color: var(--ink);
-      background: linear-gradient(var(--tint), var(--tint)) left 88% / 100% 0.42em no-repeat;
-      padding: 0 0.06em;
-    }
 
     :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
 
@@ -365,7 +357,6 @@
       margin-top: 18px;
       padding: 12px 14px;
       border-left: 2px solid var(--blue);
-      background: var(--tint);
       color: var(--ink);
       font-size: 15px;
       font-weight: 500;
@@ -638,8 +629,8 @@
       </div>
 
       <div class="hero-foot">
-        <p data-de="Ich bin Saif, 18, aus Zürich. Ich mag es, wenn jede Zahl stimmt und jeder Kunde weiss, woran er ist. <mark>Genau das ist für mich KV.</mark>"
-           data-en="I'm Saif, 18, from Zurich. I like it when every number is right and every customer knows where they stand. <mark>To me, that is what KV is all about.</mark>"></p>
+        <p data-de="Zahlen, die stimmen. Kunden, die wissen, woran sie sind. Dafür will ich im KV sorgen."
+           data-en="Numbers that add up. Customers who know where they stand. That is what I want to take care of in KV."></p>
         <a class="btn" href="#kontakt"><span data-de="Kontakt aufnehmen" data-en="Get in touch"></span><span class="arrow"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5"/></svg></span></a>
       </div>
     </section>
@@ -767,23 +758,23 @@ const TEXTE = {
      { t: "Titel", p: "Text" } = Abschnitt mit Titel links             */
   ueber: {
     de: [
-      { lead: "Angefangen habe ich in der IT. Dort habe ich gemerkt, wo ich wirklich hingehöre: <mark>ins KV.</mark>" },
+      { lead: "Angefangen habe ich in der IT. Dort habe ich gemerkt, wo ich wirklich hingehöre: ins KV." },
 
       { t: "Wie ich zum KV kam",
         p: "Bei dPlan habe ich IT-Geräte erfasst, inventarisiert und Rollouts beim Kunden vorbereitet. Die Technik war spannend. Gefallen hat mir aber vor allem die Arbeit drumherum: Listen sauber führen, den Überblick behalten und mit den Kunden reden. Darum habe ich mich fürs KV entschieden. Seit August 2026 mache ich ein KV-Praktikum, und jeder Tag dort zeigt mir, dass die Entscheidung richtig war." },
 
       { t: "Auf mich ist Verlass",
-        p: "Das gilt im Büro und zu Hause. Ich unterstütze meine Mutter im Alltag, erledige die Einkäufe und schaue zu meiner Schwester, die noch zur Schule geht. Meine Eltern sagen, ich sei zuvorkommend und hilfsbereit. Ich selbst würde sagen: fleissig, aktiv und verantwortungsbewusst." },
+        p: "Das gilt im Büro und zu Hause. Ich unterstütze meine Mutter im Alltag, erledige die Einkäufe und kümmere mich um meine Schwester, die noch zur Schule geht. Meine Eltern sagen, ich sei zuvorkommend und hilfsbereit. Ich selbst würde sagen: fleissig, aktiv und verantwortungsbewusst." },
 
       { t: "Wie ich lerne",
         p: "Am besten, indem ich es mache. Ist mir etwas neu, frage ich nach, bis ich es verstanden habe. Danach schreibe ich mir den Ablauf auf. So sitzt er beim nächsten Mal, und niemand muss mir etwas zweimal erklären." },
 
-      { t: "Ausserhalb vom Büro",
-        p: "Ich gehe regelmässig ins Gym. Dort habe ich gelernt dranzubleiben, auch wenn man Resultate nicht sofort sieht. Ich backe gern, am liebsten süsse Rezepte, die trotzdem gesund sind, zum Beispiel Protein-Brownies. Dabei wiege ich jede Zutat ab, so wie im Büro jede Zahl stimmen muss. Mit Supplements kenne ich mich gut aus. Und die IT ist mein Hobby geblieben: Ich verfolge neue Laptops, Bildschirme, Grafikkarten und Prozessoren und vergleiche, welches Gerät wofür am meisten bringt." }
+      { t: "Ausserhalb des Büros",
+        p: "Ich gehe regelmässig ins Gym. Dort habe ich gelernt, dranzubleiben, auch wenn man Resultate nicht sofort sieht. Ich backe gern, am liebsten süsse Rezepte, die trotzdem gesund sind, zum Beispiel Protein-Brownies. Mit Supplements kenne ich mich gut aus. Und die IT ist mein Hobby geblieben: Ich verfolge neue Laptops, Bildschirme, Grafikkarten und Prozessoren und vergleiche, welches Gerät wofür am meisten bringt." }
     ],
 
     en: [
-      { lead: "I started out in IT. That is where I realised where I really belong: <mark>in KV.</mark>" },
+      { lead: "I started out in IT. That is where I realised where I really belong: in KV." },
 
       { t: "How I found KV",
         p: "At dPlan I registered and inventoried IT devices and prepared rollouts at customers' sites. The technology was interesting. But what I enjoyed most was the work around it: keeping lists in order, keeping track of everything and talking to customers. That is why I chose KV. Since August 2026 I have been doing a KV Internship, and every day there shows me it was the right decision." },
@@ -795,7 +786,7 @@ const TEXTE = {
         p: "By doing. When something is new to me, I ask until I understand it. Then I write the process down. That way it sticks for next time, and nobody has to explain anything to me twice." },
 
       { t: "Outside the office",
-        p: "I go to the gym regularly. It taught me to keep going, even when you don't see results straight away. I like baking, preferably sweet recipes that are still healthy, like protein brownies. I weigh every ingredient, just as every number has to be right in the office. I also know a lot about supplements. And IT has stayed my hobby: I follow new laptops, monitors, graphics cards and processors and compare which device is best for which purpose." }
+        p: "I go to the gym regularly. It taught me to keep going, even when you don't see results straight away. I like baking, preferably sweet recipes that are still healthy, like protein brownies. I also know a lot about supplements. And IT has stayed my hobby: I follow new laptops, monitors, graphics cards and processors and compare which device is best for which purpose." }
     ]
   },
 
@@ -1077,10 +1068,6 @@ window.addEventListener("DOMContentLoaded", function () {
           opacity: 1, ease: "none", stagger: 0.1,
           scrollTrigger: { trigger: lead, start: "top 82%", end: "bottom 50%", scrub: true }
         });
-        gsap.from(lead.querySelectorAll("mark"), {
-          backgroundSize: "0% 0.42em", duration: 1.2, ease: "expo.inOut",
-          scrollTrigger: { trigger: lead, start: "top 55%", once: true }
-        });
       }
 
       // Werdegang: Linie füllt sich, Punkte gehen an
@@ -1112,8 +1099,7 @@ window.addEventListener("DOMContentLoaded", function () {
       .from(".hero-kicker > *", { y: 14, autoAlpha: 0, duration: 1, stagger: 0.08 }, 0.2)
       .from(".meta-rule", { scaleX: 0, duration: 1.6, ease: "expo.inOut" }, 0.3)
       .from(".meta > div", { y: 22, autoAlpha: 0, duration: 1.1, stagger: 0.07 }, 0.75)
-      .from(".hero-foot > *", { y: 22, autoAlpha: 0, duration: 1.1, stagger: 0.1 }, 0.9)
-      .from(".hero-foot mark", { backgroundSize: "0% 0.42em", duration: 1.2, ease: "expo.inOut" }, 1.6);
+      .from(".hero-foot > *", { y: 22, autoAlpha: 0, duration: 1.1, stagger: 0.1 }, 0.9);
 
     /* Name schiebt sich beim Wegscrollen leicht nach oben */
     gsap.to(".hero-name", {
